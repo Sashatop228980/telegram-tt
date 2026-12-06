@@ -3774,6 +3774,7 @@ export interface LangPair {
   'NovagramMessageFilterPlaceholder': undefined;
   'NovagramMessageFilterInfo': undefined;
   'NovagramDeletedMessagesCount': undefined;
+  'NovagramEditedMessagesCount': undefined;
   'NovagramAiTitle': undefined;
   'NovagramAiAccessCode': undefined;
   'NovagramAiAccessCodePlaceholder': undefined;
@@ -3785,6 +3786,9 @@ export interface LangPair {
 
 export interface LangPairWithVariables<V = LangVariable> {
   'NovagramDeletedMessagesCount': {
+    'count': V;
+  };
+  'NovagramEditedMessagesCount': {
     'count': V;
   };
   'UserTyping': {
