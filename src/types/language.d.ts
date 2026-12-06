@@ -3769,6 +3769,8 @@ export interface LangPair {
   'SettingsSearchEmpty': undefined;
   'NovagramTitle': undefined;
   'NovagramStreamerMode': undefined;
+  'NovagramGhostMode': undefined;
+  'NovagramGhostModeInfo': undefined;
   'NovagramStreamerModeInfo': undefined;
   'NovagramMessageFilter': undefined;
   'NovagramMessageFilterPlaceholder': undefined;
