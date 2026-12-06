@@ -3773,10 +3773,13 @@ export interface LangPair {
   'NovagramMessageFilter': undefined;
   'NovagramMessageFilterPlaceholder': undefined;
   'NovagramMessageFilterInfo': undefined;
-  'NovagramDeletedMessagesCount': { count: number };
+  'NovagramDeletedMessagesCount': undefined;
 }
 
 export interface LangPairWithVariables<V = LangVariable> {
+  'NovagramDeletedMessagesCount': {
+    'count': V;
+  };
   'UserTyping': {
     'user': V;
   };
