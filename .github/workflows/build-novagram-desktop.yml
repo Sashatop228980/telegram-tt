@@ -1,0 +1,73 @@
+name: Build NOVAGRAM desktop apps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            artifact: novagram-linux
+          - os: windows-latest
+            artifact: novagram-windows
+          - os: macos-latest
+            artifact: novagram-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check Telegram API credentials
+        shell: bash
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          test -n "$TELEGRAM_API_ID" || (echo "Missing TELEGRAM_API_ID repository secret" && exit 1)
+          test -n "$TELEGRAM_API_HASH" || (echo "Missing TELEGRAM_API_HASH repository secret" && exit 1)
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev patchelf libwebkit2gtk-4.1-dev
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: npm
+
+      - name: Setup npm
+        run: npm install --global npm@12
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build NOVAGRAM
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          APP_ENV: production
+          APP_NAME: NOVAGRAM
+          APP_TITLE: NOVAGRAM
+          BASE_URL: ${{ vars.NOVAGRAM_BASE_URL }}
+        run: npm run tauri:build
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: tauri/target/release/bundle/**
+          if-no-files-found: error
+          retention-days: 30
