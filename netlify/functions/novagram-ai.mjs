@@ -41,16 +41,26 @@ export default async function novagramAi(request) {
     entry.count += 1;
   }
 
-  let prompt;
+  let messages;
   try {
     const body = await request.json();
-    prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+    messages = Array.isArray(body.messages)
+      ? body.messages.filter((item) => (
+        item && (item.role === 'user' || item.role === 'assistant')
+        && typeof item.content === 'string' && item.content.trim()
+      )).slice(-12).map((item) => ({ role: item.role, content: item.content.trim() }))
+      : [];
   } catch {
     return json(400, { error: 'Invalid request body.' });
   }
 
-  if (!prompt) return json(400, { error: 'Enter a question first.' });
-  if (prompt.length > 12_000) return json(413, { error: 'The prompt is too long.' });
+  if (!messages.length || messages[messages.length - 1].role !== 'user') {
+    return json(400, { error: 'Enter a question first.' });
+  }
+  if (messages.some((item) => item.content.length > 12_000)
+    || messages.reduce((total, item) => total + item.content.length, 0) > 24_000) {
+    return json(413, { error: 'The conversation is too long. Clear it and try again.' });
+  }
 
   try {
     const response = await fetch('https://api.openai.com/v1/responses', {
@@ -62,7 +72,7 @@ export default async function novagramAi(request) {
       body: JSON.stringify({
         model: process.env.NOVAGRAM_AI_MODEL || 'gpt-6.2-astra',
         instructions: 'You are NOVAGRAM AI, an assistant built into a Telegram client. Reply in the language used by the user. Help with questions, explanations, translation, rewriting and summaries. Be accurate and concise.',
-        input: prompt,
+        input: messages,
         max_output_tokens: 1200,
         store: false,
       }),
