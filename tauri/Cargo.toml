@@ -45,7 +45,7 @@ objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std"
 rand = "0.10.3"
 
 [lib]
-name = "novagram_lib"
+name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [profile.dev]
