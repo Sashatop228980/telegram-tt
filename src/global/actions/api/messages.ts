@@ -1724,6 +1724,7 @@ addActionHandler('stopTypingDraft', async (global, actions, payload): Promise<vo
 });
 
 addActionHandler('sendMessageAction', async (global, actions, payload): Promise<void> => {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') return;
   const { action, chatId, threadId } = payload;
   if (global.connectionState !== 'connectionStateReady') return;
   if (selectIsChatWithSelf(global, chatId)) return;
@@ -1750,6 +1751,7 @@ addActionHandler('reportChannelSpam', (global, actions, payload): ActionReturnTy
 });
 
 addActionHandler('markMessageListRead', (global, actions, payload): ActionReturnType => {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') return;
   if (selectIsCurrentUserFrozen(global)) return undefined;
   const { maxId, tabId = getCurrentTabId() } = payload;
   if (isLocalMessageId(maxId)) return undefined;
@@ -1805,6 +1807,7 @@ addActionHandler('markMessageListRead', (global, actions, payload): ActionReturn
 const pendingMediaReadIdsByChat = new Map<string, Set<number>>();
 
 addActionHandler('markMessagesRead', async (global, actions, payload): Promise<void> => {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') return;
   const { chatId, messageIds } = payload;
   const chat = selectChat(global, chatId);
   if (!chat) {
