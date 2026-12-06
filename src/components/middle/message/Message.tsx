@@ -837,8 +837,15 @@ const Message = ({
   const hasTextContent = textMessage && hasMessageText(textMessage);
   const hasText = hasTextContent || hasFactCheck;
 
+  const novagramFilterWords = (localStorage.getItem('novagram-message-filter-words') || '')
+    .split(',')
+    .map((word) => word.trim().toLocaleLowerCase())
+    .filter(Boolean);
+  const isNovagramFiltered = Boolean(text && novagramFilterWords.some((word) => text.toLocaleLowerCase().includes(word)));
+
   const containerClassName = buildClassName(
     'Message message-list-item',
+    isNovagramFiltered && 'novagram-filtered',
     isFirstInGroup && 'first-in-group',
     isProtected && 'hide-on-print',
     isProtected ? 'is-protected' : 'allow-selection',
