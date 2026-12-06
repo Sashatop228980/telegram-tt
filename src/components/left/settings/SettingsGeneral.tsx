@@ -65,7 +65,6 @@ const SettingsGeneral = ({
   const [aiAccessCode, setAiAccessCode] = useState(() => sessionStorage.getItem('novagram-ai-access-code') || '');
   const [aiPrompt, setAiPrompt] = useState('');
   const [aiConversation, setAiConversation] = useState<Array<{ role: 'user' | 'assistant'; content: string }>>([]);
-  const [aiAnswer, setAiAnswer] = useState('');
   const [aiError, setAiError] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [deletedMessages, setDeletedMessages] = useState(() => {
@@ -145,7 +144,6 @@ const SettingsGeneral = ({
 
     setIsAiLoading(true);
     setAiError('');
-    setAiAnswer('');
 
     try {
       const response = await fetch('/api/novagram-ai', {
@@ -157,7 +155,6 @@ const SettingsGeneral = ({
       if (!response.ok) {
         throw new Error(result.error || 'AI request failed');
       }
-      setAiAnswer(result.answer || '');
       setAiConversation([...nextConversation, { role: 'assistant', content: result.answer || '' }]);
       setAiPrompt('');
     } catch (error) {
