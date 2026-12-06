@@ -1649,10 +1649,6 @@ export async function sendMessageAction({
 }: {
   peer: ApiPeer; threadId?: ThreadId; action: ApiSendMessageAction;
 }) {
-  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') {
-    return undefined;
-  }
-
   const mtpAction = buildSendMessageAction(action);
   if (!mtpAction) {
     if (DEBUG) {
@@ -1684,8 +1680,6 @@ export async function markMessageListRead({
 }: {
   chat: ApiChat; threadId: ThreadId; maxId?: number;
 }) {
-  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') return;
-
   const isChannel = getEntityTypeById(chat.id) === 'channel';
 
   if (isChannel && threadId === MAIN_THREAD_ID) {
@@ -1732,8 +1726,6 @@ export async function markMessagesRead({
 }: {
   chat: ApiChat; messageIds: number[];
 }) {
-  if (typeof localStorage !== 'undefined' && localStorage.getItem('novagram-ghost-mode') === 'true') return;
-
   const isChannel = getEntityTypeById(chat.id) === 'channel';
 
   const result = await invokeRequest(
