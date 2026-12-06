@@ -3770,6 +3770,9 @@ export interface LangPair {
   'NovagramTitle': undefined;
   'NovagramStreamerMode': undefined;
   'NovagramStreamerModeInfo': undefined;
+  'NovagramMessageFilter': undefined;
+  'NovagramMessageFilterPlaceholder': undefined;
+  'NovagramMessageFilterInfo': undefined;
 }
 
 export interface LangPairWithVariables<V = LangVariable> {
