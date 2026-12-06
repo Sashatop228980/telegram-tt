@@ -5051,3 +5051,7 @@
 "NovagramTitle" = "NOVAGRAM";
 "NovagramStreamerMode" = "Streamer mode";
 "NovagramStreamerModeInfo" = "Blur chat names and message contents while sharing your screen";
+
+"NovagramMessageFilter" = "Hide messages containing words";
+"NovagramMessageFilterPlaceholder" = "Comma-separated words or phrases";
+"NovagramMessageFilterInfo" = "Matching messages are hidden on this device only. Separate words and phrases with commas.";
