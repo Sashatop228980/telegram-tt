@@ -1,7 +1,20 @@
+[build]
+  command = "npm ci && npm run build:production"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24.15.0"
+  NPM_VERSION = "12"
+
 [functions]
   directory = "netlify/functions"
 
 [[redirects]]
   from = "/api/novagram-ai"
   to = "/.netlify/functions/novagram-ai"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
   status = 200
