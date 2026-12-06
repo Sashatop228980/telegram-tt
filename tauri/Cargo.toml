@@ -1,10 +1,10 @@
  [package]
-name = "telegram_air"
+name = "novagram"
 version = "2.12.3"
-description = "Telegram Air"
+description = "NOVAGRAM messaging client"
 authors = ["Alexander Zinchuk"]
 license = "GPLv3"
-repository = "https://github.com/Ajaxy/telegram-tt"
+repository = "https://github.com/Sashatop228980/telegram-tt"
 edition = "2024"
 rust-version = "1.97"
 
@@ -45,7 +45,7 @@ objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std"
 rand = "0.10.3"
 
 [lib]
-name = "app_lib"
+name = "novagram_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [profile.dev]
