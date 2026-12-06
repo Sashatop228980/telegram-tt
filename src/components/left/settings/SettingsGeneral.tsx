@@ -56,6 +56,9 @@ const SettingsGeneral = ({
   const [isStreamerModeEnabled, setStreamerModeEnabled] = useState(
     () => localStorage.getItem('novagram-streamer-mode') === 'true',
   );
+  const [isGhostModeEnabled, setGhostModeEnabled] = useState(
+    () => localStorage.getItem('novagram-ghost-mode') === 'true',
+  );
   const [messageFilterWords, setMessageFilterWords] = useState(
     () => localStorage.getItem('novagram-message-filter-words') || '',
   );
@@ -106,6 +109,10 @@ const SettingsGeneral = ({
       window.removeEventListener('novagram-edited-messages-updated', refreshEditedMessages);
     };
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem('novagram-ghost-mode', String(isGhostModeEnabled));
+  }, [isGhostModeEnabled]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('novagram-streamer-mode', isStreamerModeEnabled);
@@ -272,6 +279,12 @@ const SettingsGeneral = ({
 
       <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('NovagramTitle')}</IslandTitle>
       <Island>
+        <Checkbox
+          label={lang('NovagramGhostMode')}
+          subLabel={lang('NovagramGhostModeInfo')}
+          checked={isGhostModeEnabled}
+          onCheck={setGhostModeEnabled}
+        />
         <Checkbox
           label={lang('NovagramStreamerMode')}
           subLabel={lang('NovagramStreamerModeInfo')}
