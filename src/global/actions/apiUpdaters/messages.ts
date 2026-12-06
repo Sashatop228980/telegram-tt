@@ -1708,7 +1708,7 @@ function archiveNovagramDeletedMessages<T extends GlobalState>(
 
     ids.forEach((id) => {
       const message = selectChatMessage(global, chatId, id);
-      if (!message || message.isOutgoing && message.isDeleting) return;
+      if (!message) return;
 
       const text = getMessageText(message)?.text || '';
       const record = {
@@ -1716,7 +1716,7 @@ function archiveNovagramDeletedMessages<T extends GlobalState>(
         messageId: id,
         date: message.date,
         senderId: message.senderId,
-        text: text || (message.content.media ? '[Media message]' : '[Message without text]'),
+        text: text || '[Message without text]',
         archivedAt: Date.now(),
       };
 
