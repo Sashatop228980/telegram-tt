@@ -5055,3 +5055,5 @@
 "NovagramMessageFilter" = "Hide messages containing words";
 "NovagramMessageFilterPlaceholder" = "Comma-separated words or phrases";
 "NovagramMessageFilterInfo" = "Matching messages are hidden on this device only. Separate words and phrases with commas.";
+
+"NovagramDeletedMessagesCount" = "Deleted messages saved on this device: {count} (showing up to 20 below).";
