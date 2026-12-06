@@ -21,6 +21,7 @@ import Row, { RowDividerInset, RowIcon } from '../../gili/layout/Row';
 import Checkbox from '../../ui/Checkbox';
 import RadioGroup from '../../ui/RadioGroup';
 import RangeSlider from '../../ui/RangeSlider';
+import InputText from '../../ui/InputText';
 import ChatThemesPicker from './ChatThemesPicker';
 
 type OwnProps = {
@@ -53,6 +54,9 @@ const SettingsGeneral = ({
   const lang = useLang();
   const [isStreamerModeEnabled, setStreamerModeEnabled] = useState(
     () => localStorage.getItem('novagram-streamer-mode') === 'true',
+  );
+  const [messageFilterWords, setMessageFilterWords] = useState(
+    () => localStorage.getItem('novagram-message-filter-words') || '',
   );
 
   useEffect(() => {
@@ -170,6 +174,17 @@ const SettingsGeneral = ({
           checked={isStreamerModeEnabled}
           onCheck={setStreamerModeEnabled}
         />
+        <InputText
+          label={lang('NovagramMessageFilter')}
+          placeholder={lang('NovagramMessageFilterPlaceholder')}
+          value={messageFilterWords}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            setMessageFilterWords(value);
+            localStorage.setItem('novagram-message-filter-words', value);
+          }}
+        />
+        <div className="settings-item-description">{lang('NovagramMessageFilterInfo')}</div>
       </Island>
     </div>
   );
