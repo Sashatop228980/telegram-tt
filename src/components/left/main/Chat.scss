@@ -455,3 +455,9 @@
     }
   }
 }
+
+
+html.novagram-streamer-mode .Chat .info {
+  filter: blur(6px);
+  user-select: none;
+}
