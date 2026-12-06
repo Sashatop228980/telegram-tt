@@ -3783,6 +3783,7 @@ export interface LangPair {
   'NovagramAiPrompt': undefined;
   'NovagramAiPromptPlaceholder': undefined;
   'NovagramAiAsk': undefined;
+  'NovagramAiClear': undefined;
   'NovagramAiSetupInfo': undefined;
 }
 
