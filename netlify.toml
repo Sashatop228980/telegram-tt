@@ -1,0 +1,7 @@
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/novagram-ai"
+  to = "/.netlify/functions/novagram-ai"
+  status = 200
