@@ -3769,22 +3769,22 @@ export interface LangPair {
   'SettingsSearchEmpty': undefined;
   'NovagramTitle': undefined;
   'NovagramStreamerMode': undefined;
-  'NovagramGhostMode': undefined;
-  'NovagramGhostModeInfo': undefined;
   'NovagramStreamerModeInfo': undefined;
   'NovagramMessageFilter': undefined;
   'NovagramMessageFilterPlaceholder': undefined;
   'NovagramMessageFilterInfo': undefined;
   'NovagramDeletedMessagesCount': undefined;
-  'NovagramEditedMessagesCount': undefined;
   'NovagramAiTitle': undefined;
   'NovagramAiAccessCode': undefined;
   'NovagramAiAccessCodePlaceholder': undefined;
   'NovagramAiPrompt': undefined;
   'NovagramAiPromptPlaceholder': undefined;
   'NovagramAiAsk': undefined;
-  'NovagramAiClear': undefined;
   'NovagramAiSetupInfo': undefined;
+  'NovagramEditedMessagesCount': undefined;
+  'NovagramGhostMode': undefined;
+  'NovagramGhostModeInfo': undefined;
+  'NovagramAiClear': undefined;
 }
 
 export interface LangPairWithVariables<V = LangVariable> {
