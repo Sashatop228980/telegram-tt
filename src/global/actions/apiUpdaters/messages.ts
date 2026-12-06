@@ -1689,9 +1689,52 @@ export function deleteThread<T extends GlobalState>(
   deleteMessages(global, chatId, unique([...messageIds, ...storedIds]), actions);
 }
 
+const NOVAGRAM_DELETED_MESSAGES_KEY = 'novagram-deleted-messages';
+
+function archiveNovagramDeletedMessages<T extends GlobalState>(
+  global: T, chatId: string | undefined, ids: number[],
+) {
+  if (!chatId || typeof localStorage === 'undefined') return;
+
+  try {
+    const archived = JSON.parse(localStorage.getItem(NOVAGRAM_DELETED_MESSAGES_KEY) || '[]') as Array<{
+      chatId: string;
+      messageId: number;
+      date: number;
+      senderId?: string;
+      text: string;
+      archivedAt: number;
+    }>;
+
+    ids.forEach((id) => {
+      const message = selectChatMessage(global, chatId, id);
+      if (!message || message.isOutgoing && message.isDeleting) return;
+
+      const text = getMessageText(message)?.text || '';
+      const record = {
+        chatId,
+        messageId: id,
+        date: message.date,
+        senderId: message.senderId,
+        text: text || (message.content.media ? '[Media message]' : '[Message without text]'),
+        archivedAt: Date.now(),
+      };
+
+      if (!archived.some((item) => item.chatId === chatId && item.messageId === id)) {
+        archived.unshift(record);
+      }
+    });
+
+    localStorage.setItem(NOVAGRAM_DELETED_MESSAGES_KEY, JSON.stringify(archived.slice(0, 500)));
+  } catch {
+    // Local archive is optional and must never interrupt Telegram message deletion.
+  }
+}
+
 export function deleteMessages<T extends GlobalState>(
   global: T, chatId: string | undefined, ids: number[], actions: RequiredGlobalActions,
 ) {
+  archiveNovagramDeletedMessages(global, chatId, ids);
   if (chatId) {
     global = deleteMessageWidgetStorage(global, chatId, ids);
   } else {
