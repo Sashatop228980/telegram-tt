@@ -72,7 +72,8 @@ const SettingsGeneral = ({
     } catch {
       return [];
     }
-  });  const [editedMessages, setEditedMessages] = useState(() => {
+  });
+  const [editedMessages, setEditedMessages] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('novagram-edited-messages') || '[]') as Array<{
         chatId: string; messageId: number; date: number; text: string; archivedAt: number;
