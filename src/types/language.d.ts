@@ -3774,6 +3774,13 @@ export interface LangPair {
   'NovagramMessageFilterPlaceholder': undefined;
   'NovagramMessageFilterInfo': undefined;
   'NovagramDeletedMessagesCount': undefined;
+  'NovagramAiTitle': undefined;
+  'NovagramAiAccessCode': undefined;
+  'NovagramAiAccessCodePlaceholder': undefined;
+  'NovagramAiPrompt': undefined;
+  'NovagramAiPromptPlaceholder': undefined;
+  'NovagramAiAsk': undefined;
+  'NovagramAiSetupInfo': undefined;
 }
 
 export interface LangPairWithVariables<V = LangVariable> {
