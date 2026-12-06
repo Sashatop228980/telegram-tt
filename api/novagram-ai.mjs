@@ -3,9 +3,10 @@ const MAX_REQUESTS_PER_WINDOW = 12;
 const requestsByIp = new Map();
 
 function sendJson(res, statusCode, body) {
-  res.status(statusCode).setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
-  res.status(statusCode).json(body);
+  res.end(JSON.stringify(body));
 }
 
 export default async function novagramAi(req, res) {
