@@ -18,11 +18,11 @@ import useLastCallback from '../../../hooks/useLastCallback';
 
 import Island, { IslandTitle } from '../../gili/layout/Island';
 import Row, { RowDividerInset, RowIcon } from '../../gili/layout/Row';
+import Button from '../../ui/Button';
 import Checkbox from '../../ui/Checkbox';
+import InputText from '../../ui/InputText';
 import RadioGroup from '../../ui/RadioGroup';
 import RangeSlider from '../../ui/RangeSlider';
-import InputText from '../../ui/InputText';
-import Button from '../../ui/Button';
 import ChatThemesPicker from './ChatThemesPicker';
 
 type OwnProps = {
