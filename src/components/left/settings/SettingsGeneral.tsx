@@ -22,6 +22,7 @@ import Checkbox from '../../ui/Checkbox';
 import RadioGroup from '../../ui/RadioGroup';
 import RangeSlider from '../../ui/RangeSlider';
 import InputText from '../../ui/InputText';
+import Button from '../../ui/Button';
 import ChatThemesPicker from './ChatThemesPicker';
 
 type OwnProps = {
@@ -58,6 +59,10 @@ const SettingsGeneral = ({
   const [messageFilterWords, setMessageFilterWords] = useState(
     () => localStorage.getItem('novagram-message-filter-words') || '',
   );
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiAnswer, setAiAnswer] = useState('');
+  const [aiError, setAiError] = useState('');
+  const [isAiLoading, setIsAiLoading] = useState(false);
   const [deletedMessages, setDeletedMessages] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('novagram-deleted-messages') || '[]') as Array<{
@@ -103,6 +108,31 @@ const SettingsGeneral = ({
     label: lang('EmptyChatAppearanceDark'),
     value: 'dark',
   }];
+
+  const handleAskNovagramAi = useCallback(async () => {
+    if (!aiPrompt.trim() || isAiLoading) return;
+
+    setIsAiLoading(true);
+    setAiError('');
+    setAiAnswer('');
+
+    try {
+      const response = await fetch('/api/novagram-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: aiPrompt.trim() }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'AI request failed');
+      }
+      setAiAnswer(result.answer || '');
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'AI request failed');
+    } finally {
+      setIsAiLoading(false);
+    }
+  }, [aiPrompt, isAiLoading]);
 
   const handleMessageTextSizeChange = useCallback((newSize: number) => {
     document.documentElement.style.setProperty(
@@ -185,6 +215,27 @@ const SettingsGeneral = ({
           checked={shouldReplaceTextShortcuts}
           onCheck={handleTextShortcutReplacementChange}
         />
+      </Island>
+
+      <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('NovagramAiTitle')}</IslandTitle>
+      <Island>
+        <InputText
+          label={lang('NovagramAiPrompt')}
+          placeholder={lang('NovagramAiPromptPlaceholder')}
+          value={aiPrompt}
+          onChange={(event) => setAiPrompt(event.currentTarget.value)}
+        />
+        <Button
+          fluid
+          isLoading={isAiLoading}
+          disabled={!aiPrompt.trim() || isAiLoading}
+          onClick={handleAskNovagramAi}
+        >
+          {lang('NovagramAiAsk')}
+        </Button>
+        {aiError && <div className="settings-item-description">{aiError}</div>}
+        {aiAnswer && <div className="settings-item-description" dir="auto">{aiAnswer}</div>}
+        <div className="settings-item-description">{lang('NovagramAiSetupInfo')}</div>
       </Island>
 
       <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('NovagramTitle')}</IslandTitle>
