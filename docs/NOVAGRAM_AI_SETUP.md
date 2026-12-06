@@ -1,30 +1,42 @@
 # NOVAGRAM AI setup
 
-The AI assistant is implemented as a Netlify Function so the OpenAI API key is never included in the browser bundle.
+The AI assistant is available through a server-side endpoint. The OpenAI API key is never included in the browser bundle.
 
-## Netlify environment variables
+## Vercel environment variables
 
-Set these in the Netlify site environment-variable settings:
+Set these in the Vercel project settings for the environments you use:
 
+- `TELEGRAM_API_ID` — Telegram application ID from my.telegram.org.
+- `TELEGRAM_API_HASH` — Telegram application hash from my.telegram.org.
 - `OPENAI_API_KEY` — API key for the OpenAI project used by the site.
 - `NOVAGRAM_AI_ACCESS_CODE` — a separate access code that users enter in NOVAGRAM settings. Do not reuse the OpenAI key.
 - `NOVAGRAM_AI_MODEL` — optional model override. The default is `gpt-6.2-astra`.
+- `BASE_URL` — canonical deployed site URL, for example `https://novagram-client.vercel.app/`.
+- `APP_NAME` and `APP_TITLE` — optional branding overrides; defaults are NOVAGRAM.
 
-After changing environment variables, trigger a new deploy so the function receives them.
+Set the variables for Preview and Production as appropriate. Never put secrets in `.env.example`, client-side code, or a committed file. After changing environment variables, trigger a new deployment.
+
+## Deploying to Vercel
+
+1. Link the GitHub repository `Sashatop228980/telegram-tt` to a Vercel project.
+2. Select the `novagram/foundation` branch for the initial preview, then configure the production branch deliberately before releasing production.
+3. Use the repository root as the project root. Vercel builds with `npm run build:production` and serves `dist`.
+4. Add the environment variables above in Project Settings → Environment Variables.
+5. Redeploy after setting the Telegram credentials; the Vite build requires both Telegram API values.
+
+The Vercel endpoint is `/api/novagram-ai`, implemented in `api/novagram-ai.mjs`. The Netlify deployment remains supported separately by `netlify/functions/novagram-ai.mjs` and `netlify.toml`.
 
 ## Using the assistant
 
-1. Deploy this repository to Netlify with the repository root as the site base.
-2. Open Settings → General → NOVAGRAM AI assistant.
-3. Enter the site access code and ask a question.
-4. The conversation remains in page memory only. Use Clear chat to remove it.
+1. Open Settings → General → NOVAGRAM AI assistant.
+2. Enter the site access code and ask a question.
+3. The conversation remains in page memory only. Use Clear chat to remove it.
 
-The function accepts up to 12 conversation turns, limits prompt size and output tokens, uses `store: false`, and applies a basic per-IP request limit per warm function instance. This in-memory limit is best-effort and is not a replacement for a persistent rate limiter on a public high-traffic deployment.
+The function accepts up to 12 messages, limits prompt size and output tokens, uses `store: false`, and applies a basic per-IP request limit per warm function instance. This in-memory limit is best-effort and is not a replacement for a persistent rate limiter on a public high-traffic deployment.
 
 ## Privacy and deployment notes
 
-- The OpenAI key is read only from the Netlify function environment.
+- The OpenAI key is read only from the server function environment.
 - The access code is held in the current browser session's sessionStorage.
 - Messages typed into the assistant are sent to the configured OpenAI project when Ask is pressed.
 - Do not expose the access code publicly if the site is intended for private use.
-- If the project is deployed somewhere other than Netlify, the `/api/novagram-ai` endpoint must be implemented on that host using the same request/response contract.
