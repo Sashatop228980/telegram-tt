@@ -1,5 +1,5 @@
 import {
-  memo, useCallback,
+  memo, useCallback, useEffect, useState,
 } from '../../../lib/teact/teact';
 import { getActions, withGlobal } from '../../../global';
 
@@ -51,6 +51,14 @@ const SettingsGeneral = ({
   } = getActions();
 
   const lang = useLang();
+  const [isStreamerModeEnabled, setStreamerModeEnabled] = useState(
+    () => localStorage.getItem('novagram-streamer-mode') === 'true',
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('novagram-streamer-mode', isStreamerModeEnabled);
+    localStorage.setItem('novagram-streamer-mode', String(isStreamerModeEnabled));
+  }, [isStreamerModeEnabled]);
 
   const timeFormatOptions: IRadioOption[] = [{
     label: lang('SettingsTimeFormat12'),
@@ -151,6 +159,16 @@ const SettingsGeneral = ({
           subLabel={lang('SettingsAutomaticTextReplacementsInfo')}
           checked={shouldReplaceTextShortcuts}
           onCheck={handleTextShortcutReplacementChange}
+        />
+      </Island>
+
+      <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('NovagramTitle')}</IslandTitle>
+      <Island>
+        <Checkbox
+          label={lang('NovagramStreamerMode')}
+          subLabel={lang('NovagramStreamerModeInfo')}
+          checked={isStreamerModeEnabled}
+          onCheck={setStreamerModeEnabled}
         />
       </Island>
     </div>
