@@ -670,6 +670,7 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
       );
 
       if (hasRichMessageEdit || hasContentChanged) {
+        archiveNovagramEditedMessage(currentMessage);
         global = clearMessageTranslation(global, chatId, id);
         global = clearMessageSummary(global, chatId, id);
       }
@@ -1687,6 +1688,36 @@ export function deleteThread<T extends GlobalState>(
   }
 
   deleteMessages(global, chatId, unique([...messageIds, ...storedIds]), actions);
+}
+
+const NOVAGRAM_EDITED_MESSAGES_KEY = 'novagram-edited-messages';
+
+function archiveNovagramEditedMessage(message: ApiMessage) {
+  if (typeof localStorage === 'undefined') return;
+
+  try {
+    const archived = JSON.parse(localStorage.getItem(NOVAGRAM_EDITED_MESSAGES_KEY) || '[]') as Array<{
+      chatId: string;
+      messageId: number;
+      date: number;
+      text: string;
+      archivedAt: number;
+    }>;
+    const text = getMessageText(message)?.text || '';
+    if (!text) return;
+
+    archived.unshift({
+      chatId: message.chatId,
+      messageId: message.id,
+      date: message.date,
+      text,
+      archivedAt: Date.now(),
+    });
+    localStorage.setItem(NOVAGRAM_EDITED_MESSAGES_KEY, JSON.stringify(archived.slice(0, 500)));
+    window.dispatchEvent(new Event('novagram-edited-messages-updated'));
+  } catch {
+    // Local edit history must never interrupt Telegram updates.
+  }
 }
 
 const NOVAGRAM_DELETED_MESSAGES_KEY = 'novagram-deleted-messages';
