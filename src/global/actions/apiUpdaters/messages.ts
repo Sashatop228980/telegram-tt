@@ -1726,6 +1726,7 @@ function archiveNovagramDeletedMessages<T extends GlobalState>(
     });
 
     localStorage.setItem(NOVAGRAM_DELETED_MESSAGES_KEY, JSON.stringify(archived.slice(0, 500)));
+    window.dispatchEvent(new Event('novagram-deleted-messages-updated'));
   } catch {
     // Local archive is optional and must never interrupt Telegram message deletion.
   }
