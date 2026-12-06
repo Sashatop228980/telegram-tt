@@ -72,7 +72,16 @@ const SettingsGeneral = ({
     } catch {
       return [];
     }
+  });  const [editedMessages, setEditedMessages] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('novagram-edited-messages') || '[]') as Array<{
+        chatId: string; messageId: number; date: number; text: string; archivedAt: number;
+      }>;
+    } catch {
+      return [];
+    }
   });
+
 
   useEffect(() => {
     const refreshDeletedMessages = () => {
@@ -82,8 +91,19 @@ const SettingsGeneral = ({
         setDeletedMessages([]);
       }
     };
+    const refreshEditedMessages = () => {
+      try {
+        setEditedMessages(JSON.parse(localStorage.getItem('novagram-edited-messages') || '[]'));
+      } catch {
+        setEditedMessages([]);
+      }
+    };
     window.addEventListener('novagram-deleted-messages-updated', refreshDeletedMessages);
-    return () => window.removeEventListener('novagram-deleted-messages-updated', refreshDeletedMessages);
+    window.addEventListener('novagram-edited-messages-updated', refreshEditedMessages);
+    return () => {
+      window.removeEventListener('novagram-deleted-messages-updated', refreshDeletedMessages);
+      window.removeEventListener('novagram-edited-messages-updated', refreshEditedMessages);
+    };
   }, []);
 
   useEffect(() => {
@@ -271,6 +291,12 @@ const SettingsGeneral = ({
         <div className="settings-item-description">{lang('NovagramDeletedMessagesCount', { count: deletedMessages.length })}</div>
         {deletedMessages.slice(0, 20).map((item) => (
           <div className="settings-item-description" key={`${item.chatId}-${item.messageId}`}>
+            {new Date(item.date * 1000).toLocaleString()} · {item.text}
+          </div>
+        ))}
+        <div className="settings-item-description">{lang('NovagramEditedMessagesCount', { count: editedMessages.length })}</div>
+        {editedMessages.slice(0, 20).map((item, index) => (
+          <div className="settings-item-description" key={`edited-${item.chatId}-${item.messageId}-${item.archivedAt}-${index}`}>
             {new Date(item.date * 1000).toLocaleString()} · {item.text}
           </div>
         ))}
