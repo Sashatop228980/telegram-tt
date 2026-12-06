@@ -874,3 +874,9 @@ html.novagram-streamer-mode .Message .message-title {
   filter: blur(6px);
   user-select: none;
 }
+
+
+// NOVAGRAM local message filters: matching text is hidden only in this client.
+.novagram-filtered {
+  display: none !important;
+}
