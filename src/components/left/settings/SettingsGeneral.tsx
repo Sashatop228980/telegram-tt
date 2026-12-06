@@ -59,6 +59,7 @@ const SettingsGeneral = ({
   const [messageFilterWords, setMessageFilterWords] = useState(
     () => localStorage.getItem('novagram-message-filter-words') || '',
   );
+  const [aiAccessCode, setAiAccessCode] = useState(() => sessionStorage.getItem('novagram-ai-access-code') || '');
   const [aiPrompt, setAiPrompt] = useState('');
   const [aiAnswer, setAiAnswer] = useState('');
   const [aiError, setAiError] = useState('');
@@ -119,7 +120,7 @@ const SettingsGeneral = ({
     try {
       const response = await fetch('/api/novagram-ai', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-novagram-access-code': aiAccessCode },
         body: JSON.stringify({ prompt: aiPrompt.trim() }),
       });
       const result = await response.json();
@@ -132,7 +133,7 @@ const SettingsGeneral = ({
     } finally {
       setIsAiLoading(false);
     }
-  }, [aiPrompt, isAiLoading]);
+  }, [aiAccessCode, aiPrompt, isAiLoading]);
 
   const handleMessageTextSizeChange = useCallback((newSize: number) => {
     document.documentElement.style.setProperty(
@@ -219,6 +220,16 @@ const SettingsGeneral = ({
 
       <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('NovagramAiTitle')}</IslandTitle>
       <Island>
+        <InputText
+          label={lang('NovagramAiAccessCode')}
+          placeholder={lang('NovagramAiAccessCodePlaceholder')}
+          value={aiAccessCode}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            setAiAccessCode(value);
+            sessionStorage.setItem('novagram-ai-access-code', value);
+          }}
+        />
         <InputText
           label={lang('NovagramAiPrompt')}
           placeholder={lang('NovagramAiPromptPlaceholder')}
