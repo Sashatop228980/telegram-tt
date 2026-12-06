@@ -5070,3 +5070,5 @@
 
 "NovagramGhostMode" = "Ghost Mode";
 "NovagramGhostModeInfo" = "Do not send read receipts, media-read receipts or typing status while enabled. Messages remain unread on Telegram until Ghost Mode is disabled and they are opened again.";
+
+"NovagramAiClear" = "Clear chat";
