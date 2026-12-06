@@ -5067,3 +5067,6 @@
 "NovagramAiSetupInfo" = "The site administrator must configure OPENAI_API_KEY and NOVAGRAM_AI_ACCESS_CODE in Netlify environment variables. The access code is kept only for this browser session.";
 
 "NovagramEditedMessagesCount" = "Previous edited versions saved on this device: {count} (showing up to 20 below).";
+
+"NovagramGhostMode" = "Ghost Mode";
+"NovagramGhostModeInfo" = "Do not send read receipts, media-read receipts or typing status while enabled. Messages remain unread on Telegram until Ghost Mode is disabled and they are opened again.";
