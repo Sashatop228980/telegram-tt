@@ -64,6 +64,7 @@ const SettingsGeneral = ({
   );
   const [aiAccessCode, setAiAccessCode] = useState(() => sessionStorage.getItem('novagram-ai-access-code') || '');
   const [aiPrompt, setAiPrompt] = useState('');
+  const [aiConversation, setAiConversation] = useState<Array<{ role: 'user' | 'assistant'; content: string }>>([]);
   const [aiAnswer, setAiAnswer] = useState('');
   const [aiError, setAiError] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
@@ -140,6 +141,7 @@ const SettingsGeneral = ({
 
   const handleAskNovagramAi = useCallback(async () => {
     if (!aiPrompt.trim() || isAiLoading) return;
+    const nextConversation = [...aiConversation, { role: 'user' as const, content: aiPrompt.trim() }].slice(-12);
 
     setIsAiLoading(true);
     setAiError('');
@@ -149,19 +151,21 @@ const SettingsGeneral = ({
       const response = await fetch('/api/novagram-ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-novagram-access-code': aiAccessCode },
-        body: JSON.stringify({ prompt: aiPrompt.trim() }),
+        body: JSON.stringify({ messages: nextConversation }),
       });
       const result = await response.json();
       if (!response.ok) {
         throw new Error(result.error || 'AI request failed');
       }
       setAiAnswer(result.answer || '');
+      setAiConversation([...nextConversation, { role: 'assistant', content: result.answer || '' }]);
+      setAiPrompt('');
     } catch (error) {
       setAiError(error instanceof Error ? error.message : 'AI request failed');
     } finally {
       setIsAiLoading(false);
     }
-  }, [aiAccessCode, aiPrompt, isAiLoading]);
+  }, [aiAccessCode, aiConversation, aiPrompt, isAiLoading]);
 
   const handleMessageTextSizeChange = useCallback((newSize: number) => {
     document.documentElement.style.setProperty(
@@ -273,7 +277,16 @@ const SettingsGeneral = ({
           {lang('NovagramAiAsk')}
         </Button>
         {aiError && <div className="settings-item-description">{aiError}</div>}
-        {aiAnswer && <div className="settings-item-description" dir="auto">{aiAnswer}</div>}
+        {aiConversation.map((item, index) => (
+          <div className="settings-item-description" dir="auto" key={`ai-${index}`}>
+            <strong>{item.role === 'user' ? 'You' : 'NOVAGRAM AI'}:</strong> {item.content}
+          </div>
+        ))}
+        {aiConversation.length > 0 && (
+          <Button size="smaller" color="secondary" onClick={() => setAiConversation([])}>
+            {lang('NovagramAiClear')}
+          </Button>
+        )}
         <div className="settings-item-description">{lang('NovagramAiSetupInfo')}</div>
       </Island>
 
