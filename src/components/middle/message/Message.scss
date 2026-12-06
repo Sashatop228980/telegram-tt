@@ -867,3 +867,10 @@
 .media-inner {
   overflow: hidden;
 }
+
+
+html.novagram-streamer-mode .Message .message-content-wrapper,
+html.novagram-streamer-mode .Message .message-title {
+  filter: blur(6px);
+  user-select: none;
+}
