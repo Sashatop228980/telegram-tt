@@ -58,7 +58,7 @@ const SettingsGeneral = ({
   const [messageFilterWords, setMessageFilterWords] = useState(
     () => localStorage.getItem('novagram-message-filter-words') || '',
   );
-  const [deletedMessages] = useState(() => {
+  const [deletedMessages, setDeletedMessages] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('novagram-deleted-messages') || '[]') as Array<{
         chatId: string; messageId: number; date: number; text: string; archivedAt: number;
@@ -67,6 +67,18 @@ const SettingsGeneral = ({
       return [];
     }
   });
+
+  useEffect(() => {
+    const refreshDeletedMessages = () => {
+      try {
+        setDeletedMessages(JSON.parse(localStorage.getItem('novagram-deleted-messages') || '[]'));
+      } catch {
+        setDeletedMessages([]);
+      }
+    };
+    window.addEventListener('novagram-deleted-messages-updated', refreshDeletedMessages);
+    return () => window.removeEventListener('novagram-deleted-messages-updated', refreshDeletedMessages);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('novagram-streamer-mode', isStreamerModeEnabled);
