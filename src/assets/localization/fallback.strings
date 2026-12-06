@@ -5057,3 +5057,11 @@
 "NovagramMessageFilterInfo" = "Matching messages are hidden on this device only. Separate words and phrases with commas.";
 
 "NovagramDeletedMessagesCount" = "Deleted messages saved on this device: {count} (showing up to 20 below).";
+
+"NovagramAiTitle" = "NOVAGRAM AI assistant";
+"NovagramAiAccessCode" = "AI access code";
+"NovagramAiAccessCodePlaceholder" = "Enter the site access code";
+"NovagramAiPrompt" = "Ask AI";
+"NovagramAiPromptPlaceholder" = "Ask a question, translate, rewrite or explain something";
+"NovagramAiAsk" = "Ask";
+"NovagramAiSetupInfo" = "The site administrator must configure OPENAI_API_KEY and NOVAGRAM_AI_ACCESS_CODE in Netlify environment variables. The access code is kept only for this browser session.";
