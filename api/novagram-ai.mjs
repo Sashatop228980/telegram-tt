@@ -84,7 +84,7 @@ export default async function novagramAi(req, res) {
       .flatMap((item) => item.content || [])
       .filter((item) => item.type === 'output_text')
       .map((item) => item.text)
-      .join('\\n')
+      .join('\n')
       .trim();
 
     if (!answer) return sendJson(res, 502, { error: 'The AI provider returned an empty answer.' });
