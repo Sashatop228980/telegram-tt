@@ -5047,3 +5047,7 @@
 "SettingsKeywordsLogOut" = "log out, sign out, exit";
 "SettingsKeywordsShortcuts" = "hotkeys, shortcuts, keyboard, keys, keybindings";
 "SettingsSearchEmpty" = "Start typing to find a setting";
+
+"NovagramTitle" = "NOVAGRAM";
+"NovagramStreamerMode" = "Streamer mode";
+"NovagramStreamerModeInfo" = "Blur chat names and message contents while sharing your screen";
