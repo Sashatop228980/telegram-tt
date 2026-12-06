@@ -58,6 +58,15 @@ const SettingsGeneral = ({
   const [messageFilterWords, setMessageFilterWords] = useState(
     () => localStorage.getItem('novagram-message-filter-words') || '',
   );
+  const [deletedMessages] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('novagram-deleted-messages') || '[]') as Array<{
+        chatId: string; messageId: number; date: number; text: string; archivedAt: number;
+      }>;
+    } catch {
+      return [];
+    }
+  });
 
   useEffect(() => {
     document.documentElement.classList.toggle('novagram-streamer-mode', isStreamerModeEnabled);
@@ -185,6 +194,12 @@ const SettingsGeneral = ({
           }}
         />
         <div className="settings-item-description">{lang('NovagramMessageFilterInfo')}</div>
+        <div className="settings-item-description">{lang('NovagramDeletedMessagesCount', { count: deletedMessages.length })}</div>
+        {deletedMessages.slice(0, 20).map((item) => (
+          <div className="settings-item-description" key={`${item.chatId}-${item.messageId}`}>
+            {new Date(item.date * 1000).toLocaleString()} · {item.text}
+          </div>
+        ))}
       </Island>
     </div>
   );
