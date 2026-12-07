@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from '../../../lib/teact/teact';
+import { memo, useEffect } from '../../../lib/teact/teact';
 import { getActions, withGlobal } from '../../../global';
 
 import type { ApiStarsAmount, ApiTonAmount } from '../../../api/types';
@@ -26,7 +26,6 @@ import ChatExtra from '../../common/profile/ChatExtra';
 import ProfileInfo from '../../common/profile/ProfileInfo';
 import Island from '../../gili/layout/Island';
 import Row, { RowDividerInset, RowIcon } from '../../gili/layout/Row';
-import NovagramTools from './NovagramTools';
 
 import styles from './SettingsMain.module.scss';
 
@@ -73,7 +72,6 @@ const SettingsMain = ({
   } = getActions();
 
   const lang = useLang();
-  const [isNovagramToolsOpen, setIsNovagramToolsOpen] = useState(false);
 
   const { isMobile } = useAppLayout();
   const isMobileDevice = isMobile && (IS_IOS || IS_ANDROID);
@@ -116,16 +114,14 @@ const SettingsMain = ({
       <div className={styles.menuSection}>
         <Island>
           <Row
-            before={<RowIcon name="sparkles" color="purple" />}
+            before={<RowIcon name="stars-filled" color="purple" />}
             title="NOVAGRAM"
-            subtitle="ИИ, архив удалённых и история изменений"
+            subtitle="Ghost Mode, архив сообщений, фильтры и ИИ"
             dividerInset={RowDividerInset.IconCompact}
-            onClick={() => setIsNovagramToolsOpen(!isNovagramToolsOpen)}
-            after={isNovagramToolsOpen ? 'Скрыть' : 'Открыть'}
+            onClick={() => openSettingsScreen({ screen: SettingsScreens.General })}
             testId="novagram-tools"
           />
         </Island>
-        {isNovagramToolsOpen && <NovagramTools />}
         {isWalletAvailable && (
           <Island>
             <Row
