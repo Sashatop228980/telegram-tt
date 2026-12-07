@@ -1,42 +1,43 @@
 # NOVAGRAM AI setup
 
-The AI assistant is available through a server-side endpoint. The OpenAI API key is never included in the browser bundle.
+The AI assistant uses a server-side function. The OpenAI API key is never included in the browser bundle.
 
-## Vercel environment variables
+## Netlify environment variables
 
-Set these in the Vercel project settings for the environments you use:
+For the Netlify site that deploys `novagram/foundation`, open **Site configuration → Environment variables** and add:
 
-- `TELEGRAM_API_ID` — Telegram application ID from my.telegram.org.
-- `TELEGRAM_API_HASH` — Telegram application hash from my.telegram.org.
-- `OPENAI_API_KEY` — API key for the OpenAI project used by the site.
-- `NOVAGRAM_AI_ACCESS_CODE` — a separate access code that users enter in NOVAGRAM settings. Do not reuse the OpenAI key.
-- `NOVAGRAM_AI_MODEL` — optional model override. The default is `gpt-6.2-astra`.
-- `BASE_URL` — canonical deployed site URL, for example `https://novagram-client.vercel.app/`.
-- `APP_NAME` and `APP_TITLE` — optional branding overrides; defaults are NOVAGRAM.
+- `OPENAI_API_KEY` — API key from your OpenAI API project.
+- `NOVAGRAM_AI_ACCESS_CODE` — a separate private access code that users enter in NOVAGRAM settings. Do not reuse the OpenAI API key.
+- `NOVAGRAM_AI_MODEL` — optional model override. If omitted, the function uses `gpt-6.2-astra`.
 
-Set the variables for Preview and Production as appropriate. Never put secrets in `.env.example`, client-side code, or a committed file. After changing environment variables, trigger a new deployment.
+The Telegram credentials remain build-time variables:
 
-## Deploying to Vercel
+- `TELEGRAM_API_ID`
+- `TELEGRAM_API_HASH`
 
-1. Link the GitHub repository `Sashatop228980/telegram-tt` to a Vercel project.
-2. Select the `novagram/foundation` branch for the initial preview, then configure the production branch deliberately before releasing production.
-3. Use the repository root as the project root. Vercel builds with `npm run build:production` and serves `dist`.
-4. Add the environment variables above in Project Settings → Environment Variables.
-5. Redeploy after setting the Telegram credentials; the Vite build requires both Telegram API values.
+Never put any secret in `.env.example`, client-side code, or a committed file. After adding or changing environment variables, trigger a new deploy so the function receives them.
 
-The Vercel endpoint is `/api/novagram-ai`, implemented in `api/novagram-ai.mjs`. The Netlify deployment remains supported separately by `netlify/functions/novagram-ai.mjs` and `netlify.toml`.
+## Netlify deployment
+
+1. Make sure the Netlify site is connected to the GitHub repository `Sashatop228980/telegram-tt` and deploys branch `novagram/foundation`.
+2. Use the repository root as the base directory.
+3. The build command is `npm ci && npm run build:production`; the publish directory is `dist`.
+4. The server function is `netlify/functions/novagram-ai.mjs`, exposed as `/api/novagram-ai` through `netlify.toml`.
+5. Redeploy after setting the Telegram build variables or AI function variables.
+
+The Vercel deployment is also supported by `api/novagram-ai.mjs` and `vercel.json`.
 
 ## Using the assistant
 
-1. Open Settings → General → NOVAGRAM AI assistant.
+1. Open **Settings → NOVAGRAM** (or **Settings → General → NOVAGRAM AI assistant**).
 2. Enter the site access code and ask a question.
-3. The conversation remains in page memory only. Use Clear chat to remove it.
+3. The conversation remains in page memory only. Use **Clear chat** to remove it.
 
 The function accepts up to 12 messages, limits prompt size and output tokens, uses `store: false`, and applies a basic per-IP request limit per warm function instance. This in-memory limit is best-effort and is not a replacement for a persistent rate limiter on a public high-traffic deployment.
 
-## Privacy and deployment notes
+## Privacy and limitations
 
-- The OpenAI key is read only from the server function environment.
-- The access code is held in the current browser session's sessionStorage.
-- Messages typed into the assistant are sent to the configured OpenAI project when Ask is pressed.
+- The OpenAI API key is read only from the server function environment.
+- The access code is held in the current browser session's `sessionStorage`.
+- Text entered into the assistant is sent to the configured OpenAI project only when Ask is pressed.
 - Do not expose the access code publicly if the site is intended for private use.
