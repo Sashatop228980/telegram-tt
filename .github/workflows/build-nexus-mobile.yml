@@ -2,6 +2,9 @@ name: Build NEXUS mobile apps
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - nexus/branding-and-feature-shell
 
 permissions:
   contents: read
