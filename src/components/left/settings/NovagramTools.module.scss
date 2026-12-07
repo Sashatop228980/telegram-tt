@@ -1,0 +1,139 @@
+.root {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-borders);
+  border-radius: var(--border-radius-default);
+  background: var(--color-background);
+}
+
+.heading {
+  margin-bottom: 0.75rem;
+}
+
+.brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.description,
+.note,
+.empty {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.tabs,
+.actions,
+.archiveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tabs {
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.tabs button,
+.actions button,
+.archiveHeader button {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-borders);
+  border-radius: 0.6rem;
+  background: var(--color-background-secondary);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.tabs .activeTab,
+.actions .sendButton {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--color-borders);
+  border-radius: 0.6rem;
+  background: var(--color-background-secondary);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.userMessage,
+.aiMessage,
+.archiveEntry {
+  padding: 0.7rem;
+  border-radius: 0.65rem;
+  background: var(--color-background-secondary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.userMessage {
+  align-self: flex-end;
+  max-width: 90%;
+}
+
+.aiMessage {
+  align-self: flex-start;
+  max-width: 95%;
+}
+
+.messageRole,
+.archiveMeta {
+  margin-bottom: 0.3rem;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.archiveList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 24rem;
+  overflow-y: auto;
+}
+
+.archiveText {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .tabs button {
+    flex: 1 1 30%;
+    font-size: 0.8rem;
+  }
+}
