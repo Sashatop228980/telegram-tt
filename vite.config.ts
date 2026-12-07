@@ -15,7 +15,7 @@ import { createWidgetSandbox } from './src/lib/widget-sandbox/vite.ts';
 import packageJson from './package.json' with { type: 'json' };
 
 const DIR_NAME = dirname(fileURLToPath(import.meta.url));
-const PRODUCTION_URL = 'https://novagram-client.vercel.app';
+const PRODUCTION_URL = 'https://nexus-client.vercel.app';
 
 const { version: APP_VERSION } = packageJson;
 const BUNDLE_STATS_OUT_DIR = 'bundle-stats';
@@ -80,7 +80,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     HTTPS_KEY_PATH: httpsKeyPath = '',
   } = env;
   const appEnv = env.APP_ENV || (mode === 'development' ? 'development' : 'production');
-  const defaultAppTitle = `NOVAGRAM${appEnv !== 'production' ? ' Beta' : ''}`;
+  const defaultAppTitle = `NEXUS${appEnv !== 'production' ? ' Beta' : ''}`;
   const deploymentUrl = process.env.URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : PRODUCTION_URL);
   const baseUrl = env.BASE_URL || deploymentUrl;
   const appTitle = env.APP_TITLE || defaultAppTitle;
