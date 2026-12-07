@@ -1,4 +1,4 @@
-name: Build NOVAGRAM desktop apps
+name: Build NEXUS desktop apps
 
 on:
   workflow_dispatch:
@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-            artifact: novagram-linux
+            artifact: nexus-linux
           - os: windows-latest
-            artifact: novagram-windows
+            artifact: nexus-windows
           - os: macos-latest
-            artifact: novagram-macos
+            artifact: nexus-macos
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check Telegram API credentials
@@ -54,14 +54,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build NOVAGRAM
+      - name: Build NEXUS
         env:
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           APP_ENV: production
-          APP_NAME: NOVAGRAM
-          APP_TITLE: NOVAGRAM
-          BASE_URL: ${{ vars.NOVAGRAM_BASE_URL }}
+          APP_NAME: NEXUS
+          APP_TITLE: NEXUS
+          BASE_URL: ${{ vars.NEXUS_BASE_URL }}
         run: npm run tauri:build
 
       - name: Upload installers
