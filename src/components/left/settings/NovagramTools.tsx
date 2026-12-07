@@ -38,12 +38,11 @@ function NovagramTools() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState('');
 
-  const refreshArchives = () => {
-    setDeleted(readArchive(DELETED_KEY));
-    setEdited(readArchive(EDITED_KEY));
-  };
-
   useEffect(() => {
+    const refreshArchives = () => {
+      setDeleted(readArchive(DELETED_KEY));
+      setEdited(readArchive(EDITED_KEY));
+    };
     refreshArchives();
     window.addEventListener('novagram-deleted-messages-updated', refreshArchives);
     window.addEventListener('novagram-edited-messages-updated', refreshArchives);
@@ -93,7 +92,8 @@ function NovagramTools() {
   const clearArchive = (kind: 'deleted' | 'edited') => {
     const key = kind === 'deleted' ? DELETED_KEY : EDITED_KEY;
     localStorage.removeItem(key);
-    refreshArchives();
+    setDeleted(readArchive(DELETED_KEY));
+    setEdited(readArchive(EDITED_KEY));
   };
 
   const archive = activeTab === 'deleted' ? deleted : edited;
